@@ -1,47 +1,26 @@
-RDO DIGITAL – MODELO CBA / EGIS
-================================
+RDO DIGITAL – PDF A4 – GITHUB PAGES
 
-PARA PUBLICAR NO GITHUB PAGES
+ATUALIZACAO DO SITE EXISTENTE
 
-1) Extraia a pasta do ZIP.
-2) Acesse github.com e entre na sua conta.
-3) Crie um repositório público, por exemplo: rdo-digital.
-4) Envie TODOS os arquivos desta pasta, mantendo a pasta assets/.
-5) Vá em Settings > Pages.
-6) Em Build and deployment, selecione Deploy from a branch, branch main e pasta /(root).
-7) Abra o endereço disponibilizado pelo GitHub Pages.
-   Exemplo: https://SEU-USUARIO.github.io/rdo-digital/
+1. Acesse github.com/lengenhariaeng-dotcom/RDO
+2. Abra a aba Code. Encontre index.html na raiz do repositorio.
+3. Clique no arquivo index.html e no icone de lapis (Edit this file).
+4. Apague o conteudo antigo e substitua pelo conteudo do index.html desta pasta.
+   ALTERNATIVA: use Add file > Upload files e arraste SOMENTE index.html.
+   Se for uma substituicao de arquivo ja existente, confirme a atualizacao.
+5. Clique em Commit changes.
+6. Seu link de Pages permanece: https://lengenhariaeng-dotcom.github.io/RDO/
+7. Atualize a pagina com Ctrl + Shift + R para nao usar versao antiga em cache.
 
-PARA EDITAR O SITE DEPOIS
-- Os campos e rótulos do formulário estão em index.html.
-- A aparência está em styles.css.
-- As regras de cálculo, os dados iniciais e a montagem do PDF estão em app.js.
-- O modelo original, sem os dados pessoais do relato anterior, está em assets/modelo-embutido.js.
+O site agora depende apenas de index.html. Os arquivos antigos app.js, styles.css e assets
+podem continuar no repositorio sem prejudicar o funcionamento; nao sao mais carregados.
 
-COMO USAR
-- Já inicia com RDO 044, inspeção em 03/11/2026 e contrato até 25/05/2029.
-- Altere nomes, datas, equipe e horas nos campos destacados.
-- O texto de atividades inicia vazio e pode ocupar páginas extras se necessário.
-- Efetivo e HHT são calculados automaticamente (HHT em horas-homem).
-- Emissor aparece no topo e no rodapé e gera visto simples por iniciais, em estilo de caneta.
-- Clique em Gerar e baixar PDF; não precisa instalar programas.
-- Os dados editados são guardados somente no armazenamento local deste navegador.
+COMO GERAR O PDF
+- Use Baixar PDF A4 para salvar o arquivo no dispositivo.
+- Use Abrir PDF A4 para imprimir para visualizar o PDF e depois imprimir no navegador.
+- No dialogo de impressao, selecione A4, orientacao Retrato e escala 100% (tamanho real).
+- Se o navegador bloquear o download ou abrir pop-ups, use o link de emergencia abaixo dos botoes.
 
-IMPORTANTE SOBRE PRIVACIDADE E ASSINATURAS
-- O GitHub Pages, em repositório público, deixa o site e seu modelo acessíveis na internet.
-- Embora o texto antigo de atividades tenha sido eliminado da imagem do modelo,
-  o cabeçalho fixo contém CBA, EGIS, CNPJs, contrato e outros dados corporativos.
-  Confirme se tem autorização para publicar esse formulário e essas informações.
-- Os dados preenchidos por visitantes não são enviados ao GitHub pelo aplicativo.
-- O visto simples gerado por iniciais é visual, NÃO substitui assinatura eletrônica/digital
-  autenticada ou aprovação real pelo responsável.
-- O PDF final é imagem em alta resolução por página, com layout A4 fiel ao original.
-- Verifique o RDO antes de enviar oficialmente; equipe, datas e atividades são de responsabilidade do emissor.
-- Para recomeçar, use o botão "Recomeçar com o RDO 044".
-
-FUNCIONAMENTO OFFLINE
-Pode abrir index.html diretamente no navegador: modelo e gerador PDF já estão embutidos.
-
-ATUALIZAÇÃO DE 02/12/2026
-- Os campos Tempo Decorrido e Tempo Restante estão com fundo branco e números pretos no PDF e na tela.
-- Visto do emissor ficou menor, com traço fino em estilo de caneta.
+Papel: A4 vertical (210 x 297 mm). O relatorio pode ganhar paginas adicionais se o texto for extenso.
+Todos os dados sao processados no proprio navegador; o conteudo fixo do site sera publico no GitHub Pages.
+O visto representado por iniciais nao equivale a assinatura eletronica certificada.
