@@ -1,26 +1,71 @@
-RDO DIGITAL – PDF A4 – GITHUB PAGES
+RDO DIGITAL CBA · EGIS — VERSÃO 2
 
-ATUALIZACAO DO SITE EXISTENTE
+1. TESTE NO SEU COMPUTADOR
+Extraia o ZIP. Abra index.html no Chrome ou Edge. O aplicativo é autônomo.
+Se a política do seu navegador bloquear arquivos locais ou o Word protegido,
+abra o aplicativo hospedado em HTTPS. Não há bibliotecas externas.
+O modelo inicial é o RDO 044, 03/11/2026; confira a data e o número antes de emitir.
+O responsável da contratada começa em branco e é replicado no Emissor.
+Os rascunhos da versão antiga não são migrados automaticamente.
 
-1. Acesse github.com/lengenhariaeng-dotcom/RDO
-2. Abra a aba Code. Encontre index.html na raiz do repositorio.
-3. Clique no arquivo index.html e no icone de lapis (Edit this file).
-4. Apague o conteudo antigo e substitua pelo conteudo do index.html desta pasta.
-   ALTERNATIVA: use Add file > Upload files e arraste SOMENTE index.html.
-   Se for uma substituicao de arquivo ja existente, confirme a atualizacao.
-5. Clique em Commit changes.
-6. Seu link de Pages permanece: https://lengenhariaeng-dotcom.github.io/RDO/
-7. Atualize a pagina com Ctrl + Shift + R para nao usar versao antiga em cache.
+2. ATUALIZAR O GITHUB PAGES (se a empresa autorizar o uso de hospedagem pública)
+Acesse https://github.com/lengenhariaeng-dotcom/RDO
+Na aba Code, escolha Add file > Upload files. Arraste somente index.html.
+Confirme a substituição do index.html na raiz e clique em Commit changes.
+Em Settings > Pages, confirme que a fonte de publicação é o branch/pasta usados.
+O endereço indicado na pasta anterior é:
+https://lengenhariaeng-dotcom.github.io/RDO/
+Acesse após a publicação e atualize com Ctrl+Shift+R. Esta versão ainda não foi
+publicada nem verificada nesse endereço. A publicação precisa do seu acesso.
 
-O site agora depende apenas de index.html. Os arquivos antigos app.js, styles.css e assets
-podem continuar no repositorio sem prejudicar o funcionamento; nao sao mais carregados.
+3. EMISSÃO EGIS
+Preencha e confira os campos, incluindo as atividades e os horários.
+O efetivo soma as pessoas presentes, sem equipamentos. HHT = presentes x horas
+por pessoa. O tempo decorrido inclui o dia de início, como no exemplo RDO 044.
+Clique em Emitir para fiscalização: o PDF original e um código de registro são
+criados. Baixe também o pacote JSON de backup. Guarde ambos em local autorizado.
+Use Copiar link para enviar o RDO ou envie o pacote JSON ao fiscal. Para link
+longo ou problema no envio, prefira o pacote JSON.
+O botão Novo RDO incrementa o número e usa a data local atual, restaurando os
+valores padrão da equipe e condições do tempo. Confira esses campos diariamente.
 
-COMO GERAR O PDF
-- Use Baixar PDF A4 para salvar o arquivo no dispositivo.
-- Use Abrir PDF A4 para imprimir para visualizar o PDF e depois imprimir no navegador.
-- No dialogo de impressao, selecione A4, orientacao Retrato e escala 100% (tamanho real).
-- Se o navegador bloquear o download ou abrir pop-ups, use o link de emergencia abaixo dos botoes.
+4. REVISÃO CBA
+O fiscal abre o link gerado após a publicação ou abre o aplicativo e escolhe
+Abrir pacote como fiscal. Apenas os sete campos CBA ficam habilitados na interface.
+O fiscal pode baixar PDF revisado, Word protegido ou o arquivo de revisão JSON.
+Para devolução digital, deve enviar o JSON à Egis pelo canal autorizado.
+Na Egis, clique em Importar revisão CBA. O aplicativo busca o registro original
+pelo identificador e incorpora somente os sete campos CBA. Se o registro não
+estiver no navegador, use Restaurar registro Egis com o pacote original primeiro.
+O Word é uma alternativa independente: devolva o DOCX por e-mail, sem importação
+automática dos comentários do Word para o aplicativo.
 
-Papel: A4 vertical (210 x 297 mm). O relatorio pode ganhar paginas adicionais se o texto for extenso.
-Todos os dados sao processados no proprio navegador; o conteudo fixo do site sera publico no GitHub Pages.
-O visto representado por iniciais nao equivale a assinatura eletronica certificada.
+5. WORD E PDF
+O PDF usa o modelo CBA original em A4, com páginas adicionais se necessárias.
+O Word (.docx) tem espelho da parte Egis e uma página de revisão com 7 campos
+liberados, proteção de edição do Microsoft Word e senha aleatória de proteção.
+Use Microsoft Word desktop e confira as áreas editáveis em Revisão > Restringir
+Edição. A proteção não é criptografia e outros editores podem não respeitá-la.
+As iniciais ilustrativas não são assinatura real nem aprovação de uma pessoa.
+O PDF é um registro de emissão, não uma prova certificada de autoria ou data.
+
+6. SEGURANÇA E LIMITAÇÕES
+Não há banco de dados, login, servidor de autenticação nem sincronização online.
+O link contém os dados codificados, não criptografados: qualquer pessoa que tenha
+o link pode lê-los. Não publique links de revisão em redes ou repositórios.
+O código de integridade detecta alterações acidentais; não autentica o autor.
+A parte Egis original permanece no arquivo de backup e no armazenamento local.
+O bloqueio da interface não impede adulteração técnica do código no navegador.
+O repositório público contém os dados fixos do formulário, inclusive nomes e
+identificação do contrato. Valide com a empresa antes de publicar. Para uso
+corporativo com informações restritas, prefira hospedagem privada com login,
+controle de permissões no servidor, auditoria e banco de dados.
+
+7. TESTES DESTA VERSÃO
+Conferidos em Chromium com conteúdo local e armazenamento/criptografia simulados:
+RDO 044: 65 dias decorridos, 934 restantes, efetivo 2 e HHT 18,00 h; emissão PDF;
+serialização do link; modo fiscal; devolução JSON; importação preservando Egis;
+gerador DOCX e 7 regiões editáveis. PDF e Word renderizados e inspecionados.
+Não foi possível testar a navegação externa nem Microsoft Word desktop neste
+ambiente. A rotina de hash de proteção do Word teve iterações reduzidas no teste
+simulado; o aplicativo final utiliza 100.000. Valide o fluxo após publicar.
