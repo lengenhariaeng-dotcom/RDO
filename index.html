@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#122c47">
+  <meta name="description" content="Preenchimento de RDO com cálculos automáticos e geração de PDF A4. Funciona diretamente no navegador.">
+  <title>RDO Digital | CBA · EGIS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark">R</span><div><div class="tiny">CONTROLE DE OBRA</div><h1>RDO Digital</h1></div></div>
+  <div class="top-actions"><span class="tag">CBA · EGIS</span><span class="tag tag-soft">FGQ-CBA-CORP-E&amp;T-IMP-0002</span></div>
+</header>
+<main class="shell">
+  <section class="intro"><div><h2>Relatório Diário de Obras</h2><p>Preencha somente os campos necessários. O documento mantém o modelo original e é gerado em PDF A4 diretamente no seu dispositivo.</p></div><div class="pill" id="save-status">Alterações salvas neste navegador</div></section>
+  <div class="layout">
+    <div class="editor">
+      <section class="panel">
+        <div class="panel-head"><h3><span class="step">01</span> Identificação do RDO</h3><span class="note">Campos editáveis</span></div>
+        <div class="fields cols3">
+          <label>Número do RDO<input type="number" min="1" id="numeroRdo" value="44"></label>
+          <label>Data da inspeção<input type="date" id="dataRdo" value="2026-11-03"></label>
+          <label>Dia da semana<input id="diaSemana" readonly class="read" aria-label="Dia da semana calculado"></label>
+          <label>Horário de chegada<input id="horario" value="7h00" placeholder="7h00"></label>
+          <label>Jornada padrão (hh:mm)<input id="hhDia" value="09:00" placeholder="09:00"></label>
+          <label>Início dos serviços<input type="date" id="inicioServicos" value="2026-08-31"></label>
+          <label>Término do contrato<input type="date" id="fimContrato" value="2029-05-25"></label>
+          <label>Tempo decorrido (dias)<input id="diasDecorridos" readonly class="read"></label>
+          <label>Tempo restante (dias)<input id="diasRestantes" readonly class="read emphasis"></label>
+        </div>
+        <div class="timing"><div><small>DIAS DECORRIDOS</small><strong id="elapsedDisplay">65</strong></div><div><small>DIAS RESTANTES ATÉ 25/05/2029</small><strong id="remainingDisplay">934</strong></div><div class="progress"><div id="progressBar"></div></div></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3><span class="step">02</span> Responsáveis</h3><span class="note">Nome do emissor replicado automaticamente</span></div>
+        <div class="fields cols2">
+          <label>Responsável da contratante<input id="contratante" value="Christian Pistila Fujimoto"></label>
+          <label>Emissor / responsável da contratada<input id="emissor" value="Thiago Leandro Machado"></label>
+          <label>Elaborador<input id="elaborador" value="Jose Antonio Martins - Jam Ge"></label>
+          <label>Verificador<input id="verificador" value="---"></label>
+          <label>Aprovador<input id="aprovador" value="Frederico Lobo Leite Bruno"></label>
+          <label>Visto simples (iniciais)<input id="visto" readonly class="read" title="Obtido automaticamente a partir do nome do emissor"></label>
+        </div>
+        <p class="hint">Supervisor fixo no modelo: <b>João Mota de Oliveira</b>. O visto por iniciais é apenas uma representação gráfica, não uma assinatura digital certificada.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3><span class="step">03</span> Equipe e horas trabalhadas</h3><span class="note">Total calculado automaticamente</span></div>
+        <div class="subnav" role="tablist" aria-label="Categoria de pessoal"><button type="button" class="tab active" data-tab="direta">Mão de obra direta</button><button type="button" class="tab" data-tab="indireta">Indireta</button><button type="button" class="tab" data-tab="subcontratada">Subcontratada</button><button type="button" class="tab" data-tab="equipamento">Equipamentos</button></div>
+        <div class="table-scroll"><table class="work-table"><thead><tr><th>Função / descrição</th><th>Prevista</th><th>Presente</th><th>Horas por pessoa</th><th></th></tr></thead><tbody id="workRows"></tbody></table></div>
+        <button type="button" class="add" id="addRow">+ Adicionar linha</button>
+        <div class="totals"><div><span>EFETIVO TOTAL PRESENTE</span><b id="efetivoDisplay">2</b></div><div><span>HHT TOTAL DO DIA</span><b id="hhtDisplay">18,00 h</b></div></div>
+        <p class="hint">HHT em horas-homem: soma de <b>presentes × horas por pessoa</b> para cada função. No arquivo original aparece 0,75, equivalente a 18 horas em fração de dia do Excel; aqui o total é exibido corretamente em horas-homem.</p>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3><span class="step">04</span> Atividades realizadas no dia</h3><span class="note">Começa em branco</span></div>
+        <label class="wide">Descrição das atividades<textarea id="atividades" rows="13" placeholder="Escreva livremente o relatório do dia: atividades executadas, equipes envolvidas, locais inspecionados, ocorrências e observações...\n\nVocê pode utilizar vários parágrafos."></textarea></label>
+        <div class="fields cols2 topgap"><label>Comentários do planejamento (opcional)<textarea id="planejamento" rows="5" placeholder="Preencher se necessário."></textarea></label><label>Comentários da fiscalização (opcional)<textarea id="fiscalizacao" rows="5" placeholder="Preencher se necessário."></textarea></label></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h3><span class="step">05</span> Condições do dia</h3><span class="note">Opcional</span></div>
+        <div class="fields cols3"><label>Inspeção de segurança<select id="seguranca"><option>Ótimo</option><option>Bom</option><option>Ruim</option></select></label><label>Ordem e limpeza<select id="limpeza"><option>Bom</option><option>Ótimo</option><option>Ruim</option></select></label><label>Condição do tempo<select id="tempo"><option>Bom</option><option>Instável</option><option>Chuvoso</option></select></label></div>
+      </section>
+      <section class="panel actions"><button id="gerar" type="button" class="btn primary">⬇ Gerar e baixar PDF</button><button id="imprimir" type="button" class="btn secondary">Imprimir prévia</button><button id="limpar" type="button" class="btn ghost">Recomeçar com o RDO 044</button><p id="mensagem" aria-live="polite"></p></section>
+    </div>
+    <aside class="preview-panel"><div class="preview-heading"><b>Prévia ao vivo</b><small>Modelo A4 original · RDO atualizado</small></div><div class="preview-surface"><canvas id="preview" aria-label="Prévia da página do RDO"></canvas></div><p class="preview-info" id="paginas-info">1 página A4</p><p class="preview-note">Os dados são processados no navegador. Não são enviados para servidores. O site publicado no GitHub Pages pode ser acessado publicamente.</p></aside>
+  </div>
+  <footer>RDO Digital · Modelo FGQ-CBA-CORP-E&amp;T-IMP-0002 · Uso interno / revisão antes da emissão</footer>
+</main>
+<script src="assets/modelo-embutido.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
