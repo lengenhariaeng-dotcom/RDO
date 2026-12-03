@@ -1,26 +1,8 @@
-RDO DIGITAL – PDF A4 – GITHUB PAGES
+RDO DIGITAL — GitHub
 
-ATUALIZACAO DO SITE EXISTENTE
+Extraia todos os arquivos para a mesma pasta. Não altere os nomes.
+Envie index.html, styles.css, modelo-embutido.js, app.js, README.md e LEIA-ME.txt à raiz do repositório. Configure Settings > Pages > Deploy from a branch > main > / (root).
+A assinatura original do João não está no código público. Cadastre a imagem autorizada uma única vez por navegador, na última seção.
+O emissor tem visto automático pelas iniciais. Os vistos e imagens não são assinaturas digitais autenticadas. Os dados ficam no navegador.
 
-1. Acesse github.com/lengenhariaeng-dotcom/RDO
-2. Abra a aba Code. Encontre index.html na raiz do repositorio.
-3. Clique no arquivo index.html e no icone de lapis (Edit this file).
-4. Apague o conteudo antigo e substitua pelo conteudo do index.html desta pasta.
-   ALTERNATIVA: use Add file > Upload files e arraste SOMENTE index.html.
-   Se for uma substituicao de arquivo ja existente, confirme a atualizacao.
-5. Clique em Commit changes.
-6. Seu link de Pages permanece: https://lengenhariaeng-dotcom.github.io/RDO/
-7. Atualize a pagina com Ctrl + Shift + R para nao usar versao antiga em cache.
-
-O site agora depende apenas de index.html. Os arquivos antigos app.js, styles.css e assets
-podem continuar no repositorio sem prejudicar o funcionamento; nao sao mais carregados.
-
-COMO GERAR O PDF
-- Use Baixar PDF A4 para salvar o arquivo no dispositivo.
-- Use Abrir PDF A4 para imprimir para visualizar o PDF e depois imprimir no navegador.
-- No dialogo de impressao, selecione A4, orientacao Retrato e escala 100% (tamanho real).
-- Se o navegador bloquear o download ou abrir pop-ups, use o link de emergencia abaixo dos botoes.
-
-Papel: A4 vertical (210 x 297 mm). O relatorio pode ganhar paginas adicionais se o texto for extenso.
-Todos os dados sao processados no proprio navegador; o conteudo fixo do site sera publico no GitHub Pages.
-O visto representado por iniciais nao equivale a assinatura eletronica certificada.
+Versão 5: botões PDF e Excel (.xlsx) no topo e na prévia. A descrição das atividades inicia vazia; um texto previamente salvo pode ser recuperado explicitamente pelo botão da seção 5.
