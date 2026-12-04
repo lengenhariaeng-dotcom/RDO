@@ -1,13 +1,16 @@
-# RDO Digital — histórico persistente (V9)
+# RDO Digital — histórico persistente (V10)
 
 Instalação: extraia o ZIP e envie os seis arquivos à raiz do mesmo repositório GitHub Pages. Substitua os anteriores. Abra o endereço habitual no mesmo navegador e perfil, pressione Ctrl+F5. Não limpe os dados do site antes de atualizar.
 
 - O layout V5 do Excel individual e do PDF, fórmulas, assinaturas e exportação mensal por abas foram preservados.
 - Salvar RDO, Salvar RDO no histórico ou baixar PDF/Excel grava os dados editáveis e os dois arquivos no banco IndexedDB do navegador, antes de solicitar o download. O botão Salvar como novo RDO permite manter outro registro com a mesma data e número.
-- O histórico lista os RDOs do mês escolhido, com contagem total e meses disponíveis. Abra/edite um registro ou baixe o Excel já guardado. O Excel mensal é gerado a partir dos RDOs ativos do mês selecionado.
+- O histórico lista os RDOs do mês escolhido, com contagem total e meses disponíveis. Use Visualizar para abrir uma prévia somente leitura, sem substituir o formulário. Use Editar para carregar os campos e Salvar RDO para atualizar o registro existente. Se houver alterações pendentes em outro RDO, escolha salvar, descartar ou cancelar. O Excel mensal é gerado a partir dos RDOs ativos do mês selecionado.
 - Na primeira abertura, o aplicativo migra os registros ainda existentes no armazenamento local da versão mensal anterior, no mesmo domínio e perfil. Registros antigos migrados podem ter somente os dados editáveis; o Excel é reconstruído sob demanda. Arquivos baixados fora do histórico ou registros já apagados não são recuperados automaticamente.
 - Para evitar perdas, RDOs ativos não expiram mais. Somente registros enviados à lixeira são apagados definitivamente a partir do dia 7 do mês seguinte à exclusão, quando o aplicativo estiver aberto. Arquivos previamente baixados não são apagados.
 - Em Backup e recuperação do histórico, exporte um JSON dos dados editáveis e importe-o em outro navegador, se necessário. O backup não contém os binários PDF/Excel, mas guarda dados para reconstrução e imagens de assinatura cadastradas. Proteja esse arquivo. O botão de persistência solicita ao navegador proteção adicional contra remoção automática; a concessão depende do navegador.
 - O armazenamento é local ao site e perfil do navegador; não é compartilhado. Limpar dados do site, usar navegação privativa, mudar de domínio ou perder o dispositivo pode impedir o acesso. Faça backup regularmente e guarde cópias oficiais dos arquivos. Não há servidor nem execução com navegador fechado.
 - Assinatura original do João preservada conforme versão fornecida. Publicação em repositório público somente com autorização expressa do titular e da empresa. Vistos não são assinaturas digitais autenticadas.
 - Validação: sintaxe JavaScript, teste de interface e banco simulado, migração, dois RDOs no mesmo dia, recuperação do cache, edição, lixeira e estrutura ZIP/XML do Excel mensal. Navegação real bloqueada no ambiente de teste; persistência real e Microsoft Excel devem ser validados no navegador do usuário.
+
+- A V10 preserva o mesmo banco IndexedDB, nomes de chaves e layout. Atualize no mesmo endereço e perfil; não apague os dados do navegador. Erros de abertura aparecem no histórico.
+- Teste V10: botões Visualizar/Editar acionados na interface Chromium com IndexedDB simulado, preservação de rascunho, carregamento de descrição e número, atualização do registro e exportação mensal com duas abas. Navegação com origem real bloqueada; publicação não testada.

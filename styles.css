@@ -4,3 +4,5 @@
 .history-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #dce3e9}.history-row strong{flex:1}.history-row button{font-size:12px;padding:7px 9px}#historyMonth{margin:4px 0 8px;max-width:230px}#historyPanel details{margin-top:12px}
 
 .history-row input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#20577b}
+
+.rdo-dialog{width:min(900px,95vw);max-height:94vh;overflow:auto;border:1px solid #c5d0da;border-radius:12px;padding:18px;color:#203144;background:white}.rdo-dialog::backdrop{background:#152a42aa}.rdo-dialog.small-dialog{width:min(520px,94vw)}.saved-preview{display:block;width:100%;height:auto;border:1px solid #dce3e9}.saved-description{white-space:pre-wrap;font:14px Arial,sans-serif;overflow-wrap:anywhere}.rdo-dialog .actions{position:sticky;top:0;background:white;padding:8px 0;z-index:1}
