@@ -1,18 +1,14 @@
-# RDO Digital V11 — piloto Supabase (EGIS)
+# RDO Digital V12 — EGIS / CBA (piloto)
 
-## Teste local, sem substituir a V10
-1. Extraia todos os arquivos deste ZIP para uma nova pasta no computador.
-2. Abra `index.html` no Chrome com internet. Entre com seu e-mail e senha cadastrados no Authentication do Supabase.
-3. Crie um RDO fictício, identificando-o claramente como TESTE. Clique em Salvar RDO. Verifique a mensagem de salvamento online e o histórico.
-4. No Supabase, consulte Table Editor > rdos e Storage > RDO > individuais. Devem existir o registro e os arquivos .xlsx e .pdf. Teste a abertura de um RDO salvo em outra aba/dispositivo usando a mesma versão.
-5. Selecione o mês e clique em Baixar Excel mensal (.xlsx). O arquivo será gerado com as abas dos RDOs ativos e salvo em RDO/mensais/AAAA-MM.
+## Instalação e teste
+1. Extraia o ZIP. Abra index.html no Chrome, com internet, e teste o login do perfil EGIS e do perfil CBA. Não é necessário recriar tabelas ou usuários.
+2. EGIS: crie um RDO fictício e salve. Confira se aparece no histórico. CBA: entre em outra janela, abra o histórico, baixe Excel/PDF, edite apenas os dois comentários CBA e salve. EGIS: atualize o histórico e confira os comentários. Teste também o Excel mensal.
+3. Após os testes e autorização da empresa, envie os cinco arquivos de código e o README à raiz do repositório existente; não envie o ZIP, documentos da obra ou senhas. O link GitHub Pages permanece o mesmo. Ctrl+F5 atualiza o navegador.
 
-## Escopo e limites
-- Base V10 preservada: layout, geração de PDF A4 e Excel individual, histórico, visualização, edição, múltiplos registros por dia, lixeira, backup JSON e Excel mensal por abas.
-- Integração usa somente a chave publicável, a sessão de usuário e as regras de acesso configuradas no Supabase. A senha não é armazenada pelo aplicativo. A sessão fica na aba do navegador; clique em Sair quando terminar. Rascunhos e assinaturas cadastradas localmente podem persistir no dispositivo.
-- Piloto somente EGIS. A interface CBA e seus dois campos de comentários ainda não foram integrados. Não há publicação ou link público novo. Não use documentos reais antes da validação e autorização da empresa.
-- Para não perder dados, não há migração automática nem exclusão automática no piloto. A lixeira é lógica, recuperável; versões antigas de documentos continuam no Storage. A cópia mensal é atualizada ao clicar em Baixar Excel mensal, não a cada edição. A geração de abas não foi alterada.
-- A V10 recuperada não tinha importação direta de Excel. O backup JSON da V10 pode ser exportado e importado no piloto; primeiro faça backup e teste com dados fictícios. PDF/Excel de registros importados podem ser reconstruídos sob demanda; não são migrados como binários automaticamente.
-- Não publicar assinatura/logotipos/dados corporativos em repositório público sem autorização. O arquivo de modelo da V10 contém recursos embutidos. As permissões atuais permitem que usuários EGIS autorizados consultem e editem todos os RDOs deste projeto; não foram testados conflitos de edição simultânea.
-- Testado em ambiente simulado Chromium: login, registro, upload de PDF/Excel, Excel mensal, atualização do histórico. A navegação real foi bloqueada no ambiente de desenvolvimento; não foi executado nenhum acesso autenticado ao seu banco. O teste real fica a cargo do usuário. Não substitua a V10 até confirmar.
-- Senha anteriormente exibida em captura de tela deve ser trocada se ainda estiver em uso; use uma senha exclusiva.
+## Permissões e limites
+- EGIS: cria e edita relatórios, lixeira, exportação de PDF, Excel individual e Excel mensal. CBA: consulta, exportação, edição exclusiva dos dois campos de comentários na tabela rdo_comentarios. A interface CBA não exibe lixeira nem formulários de criação/edição geral.
+- O acesso ao servidor depende das regras RLS já configuradas; a interface não substitui essas regras. As políticas atuais permitem consulta ampla de arquivos e registros do projeto aos perfis autorizados, inclusive arquivos de versões antigas. A lixeira é lógica, não revoga o acesso direto a arquivos já armazenados. Não use dados reais antes de validar com a empresa.
+- Excel e PDF baixados pelo histórico são regenerados com os comentários mais recentes; arquivos previamente armazenados podem ser versões anteriores. O Excel mensal é armazenado quando EGIS exporta; CBA gera o arquivo para download sem modificar o Storage.
+- Sem importação direta de Excel e sem exclusão automática mensal nesta versão. Backup JSON e recuperação permanecem disponíveis para EGIS. A lixeira não apaga os arquivos físicos.
+- A imagem pessoal de assinatura antes embutida no código foi removida para não distribuí-la no cliente público. Assinaturas cadastradas com autorização e guardadas no próprio registro podem ser exibidas; relatórios antigos que dependiam apenas da imagem embutida podem ser regenerados com iniciais. Preserve os documentos originais. A remoção na versão nova não apaga a imagem do histórico do GitHub. Verifique autorização para publicar código, modelo, logotipos e dados corporativos.
+- Testado com respostas simuladas em Chromium: login dos dois perfis, gravação EGIS, geração de PDF e Excel, comentário CBA inserido e atualizado, Excel atualizado e sincronização de comentários. Não foi possível testar diretamente o Supabase real; valide usando os logins existentes e dados fictícios.

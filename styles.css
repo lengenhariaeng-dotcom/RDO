@@ -6,3 +6,5 @@
 .history-row input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#20577b}
 
 .rdo-dialog{width:min(900px,95vw);max-height:94vh;overflow:auto;border:1px solid #c5d0da;border-radius:12px;padding:18px;color:#203144;background:white}.rdo-dialog::backdrop{background:#152a42aa}.rdo-dialog.small-dialog{width:min(520px,94vw)}.saved-preview{display:block;width:100%;height:auto;border:1px solid #dce3e9}.saved-description{white-space:pre-wrap;font:14px Arial,sans-serif;overflow-wrap:anywhere}.rdo-dialog .actions{position:sticky;top:0;background:white;padding:8px 0;z-index:1}
+
+[hidden]{display:none!important}.fiscal main{display:block;max-width:1200px;margin:auto}.fiscal main>.preview{display:none!important}.fiscal .history-row{flex-wrap:wrap}.fiscal .rdo-dialog textarea{width:100%;margin-bottom:10px}
